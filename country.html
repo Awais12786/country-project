@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Details</title>
+  <link rel="stylesheet" href="country.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h2 class="logo">🌍 Where in the world?</h2>
+    <div class="theme-changer">🌙 Dark Mode</div>
+  </header>
+
+  <main class="country-details-container">
+    <!-- Back Button -->
+    <div class="back">
+      <a href="index.html"><span>⬅ Back</span></a>
+    </div>
+
+    <!-- Country Card -->
+    <div class="country-card">
+      <!-- Flag with shimmer -->
+      <div class="flag-container">
+        <div class="flag-skeleton"></div>
+        <img src="" alt="Country Flag" class="flag" />
+      </div>
+
+      <!-- Details -->
+      <div class="details-container">
+        <h1>Loading...</h1>
+        <div class="country-details">
+          <p><strong>Native Name:</strong> <span class="native-name">Loading...</span></p>
+          <p><strong>Population:</strong> <span class="population">Loading...</span></p>
+          <p><strong>Region:</strong> <span class="region">Loading...</span></p>
+          <p><strong>Sub Region:</strong> <span class="sub-region">Loading...</span></p>
+          <p><strong>Capital:</strong> <span class="capital">Loading...</span></p>
+          <p><strong>Top Level Domain:</strong> <span class="top-level-domain">Loading...</span></p>
+          <p><strong>Currencies:</strong> <span class="currencies">Loading...</span></p>
+          <p><strong>Languages:</strong> <span class="languages">Loading...</span></p>
+        </div>
+
+        <!-- Border Countries -->
+        <div class="border-country">
+          <strong>Border Countries:</strong>
+          <div class="border-countries"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Flag shimmer handling
+    const flag = document.querySelector(".flag");
+    const skeleton = document.querySelector(".flag-skeleton");
+
+    flag.addEventListener("load", () => {
+      skeleton.style.display = "none"; // shimmer hide
+      flag.style.display = "block";    // flag show
+    });
+  </script>
+
+  <script src="country.js"></script>
+</body>
+</html>

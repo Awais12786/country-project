@@ -1,0 +1,190 @@
+/* General reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8%;
+  background: var(--elements-color, #fff);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-color, #111);
+}
+
+.theme-changer {
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  background: var(--elements-color, #f9f9f9);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.theme-changer:hover {
+  background: var(--bg-color, #eee);
+}
+
+/* Country Page */
+.country-details-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Back button */
+.back span {
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 6px;
+  padding: 8px 32px;
+  border-radius: 8px;
+  background: var(--elements-color, #fff);
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 16px;
+  transition: 0.3s ease;
+}
+
+.back span:hover {
+  background: var(--bg-color, #eee);
+}
+
+/* Country Card */
+.country-card {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  background: var(--elements-color, #fff);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  align-items: flex-start;
+  margin-top: 40px;
+}
+
+.flag-container {
+  flex: 1;
+  position: relative;
+}
+
+.flag-container img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+
+/* Shimmer effect */
+.flag-skeleton {
+  width: 100%;
+  max-width: 480px;
+  height: 280px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e2e2e2 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Details */
+.details-container {
+  flex: 1;
+}
+
+.details-container h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.country-details p {
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Border Countries */
+/* Border Countries */
+.border-country {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;       /* ✅ buttons wrap honge */
+  align-items: center;
+  gap: 12px;             /* ✅ har button ke darmiyan gap */
+}
+
+.border-countries {
+  display: flex;
+  flex-wrap: wrap;       /* ✅ container bhi wrap kare */
+  gap: 12px;             /* ✅ gap har button ke beech */
+}
+
+.border-country a {
+  box-shadow: rgba(0, 0, 0, 0.1) 1px 1px 4px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--elements-color, #f9f9f9);
+  transition: 0.3s ease;
+  min-width: 90px;       /* ✅ har button ka ek base width */
+  text-align: center;
+  flex-shrink: 0;        /* ✅ buttons compress nahi honge */
+}
+
+.border-country a:hover {
+  background: var(--bg-color, #eee);
+  color: var(--text-color, #111);
+}
+
+
+/* Responsive */
+@media (max-width: 930px) {
+  .country-card {
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .flag-container img {
+    max-width: 100%;
+  }
+}
+
+/* Dark Mode */
+body.dark {
+  background: hsl(207, 26%, 17%);
+  color: hsl(0, 0%, 100%);
+}
+
+body.dark .header {
+  background: hsl(209, 23%, 22%);
+}
+
+body.dark .country-card {
+  background: hsl(209, 23%, 22%);
+}
+
+body.dark .back span {
+  background: hsl(209, 23%, 22%);
+}
+
+body.dark .border-country a {
+  background: hsl(209, 23%, 22%);
+}
