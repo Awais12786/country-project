@@ -7,6 +7,7 @@
 }
 
 /* Header */
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -17,12 +18,14 @@
   position: sticky;
   top: 0;
   z-index: 1000;
+  flex-wrap: wrap; /* ✅ agar jagah kam ho to line break allow */
 }
 
 .logo {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--text-color, #111);
+  white-space: nowrap; /* ✅ text wrap na ho */
 }
 
 .theme-changer {
@@ -33,10 +36,26 @@
   transition: 0.3s ease;
   background: var(--elements-color, #f9f9f9);
   box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-top: 8px; /* ✅ thoda spacing */
 }
 
-.theme-changer:hover {
-  background: var(--bg-color, #eee);
+/* Responsive header */
+@media (max-width: 768px) {
+  .header { 
+    align-items: flex-start;  /* ✅ left align */
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .theme-changer {
+    align-self: flex-end;     /* ✅ button right side rahe */
+    margin-top: 0;
+  }
+  .logo {
+  font-size: 1rem;
+  font-weight: 600;
+ 
+}
 }
 
 /* Country Page */
